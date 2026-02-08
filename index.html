@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>India Weather App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #56ccf2, #2f80ed);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.box {
+    background: #fff;
+    padding: 20px;
+    width: 300px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2f80ed;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1c5dc9;
+}
+
+#result {
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🇮🇳 India Weather</h2>
+    <input type="text" id="city" placeholder="Enter city (Delhi, Patna)">
+    <br>
+    <button onclick="getWeather()">Check Weather</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function getWeather() {
+    const city = document.getElementById("city").value;
+    if(city === "") {
+        alert("City name likho");
+        return;
+    }
+
+    fetch(`https://wttr.in/${city}?format=j1`)
+    .then(res => res.json())
+    .then(data => {
+        const weather = data.current_condition[0];
+
+        document.getElementById("result").innerHTML = `
+            <h3>${city}</h3>
+            <p>🌡️ Temp: ${weather.temp_C} °C</p>
+            <p>☁️ ${weather.weatherDesc[0].value}</p>
+            <p>💧 Humidity: ${weather.humidity}%</p>
+            <p>🌬️ Wind: ${weather.windspeedKmph} km/h</p>
+        `;
+    })
+    .catch(() => {
+        document.getElementById("result").innerHTML = "❌ Weather not found";
+    });
+}
+</script>
+
+</body>
+</html>
